@@ -253,7 +253,6 @@ var KONFIG={
 
 var KAP=["Titelside og ankomst","Ankomst","Bruden","Bruden og ind i kirken","Ind i kirken","Ind i kirken og vielsen","Vielsen","Vielsen","Vielsen","Vielsen: ringene","Vielsen","Vielsen: kysset","Ud af kirken","Ud af kirken","Ud af kirken","Ud af kirken og lykønskninger","Lykønskninger","Lykønskninger","Lykønskninger","Ved kirkedøren","Ved kirkedøren","Ved kirkedøren","Ved kirkedøren","Ved kirkedøren","Receptionen","Receptionen","Receptionen: gæsterne","Receptionen","Receptionen","Familien","Familien","Sidste side"];
 var HELE={5:1,7:1,23:1,30:1};
-var OMSLAG=[["A","Parret ser på hinanden foran kirkedøren"],["B","Parret griner ved den blå dør"],["C","Parret foran kirkeportalen"],["D","Parret foran udsigten"]];
 var UDE=[["027","Brudgommen venter i koret"],["040","Kirken set bagfra"],["074","Gæst tæt på kameraet"],["088","Et kram"],["104","Brudgommen blandt gæster"],["124","Ved det dækkede bord"],["140","Bruden set bagfra med gæster"],["151","Gæster ved bordet indenfor"]];
 var GRUPPER=[["164","Familiebilledet i haven",12],["169","Bruden og fem kvinder",6],["049","Ved alteret",6]];
 var GAESTER=[["127","Parret i terrassedøren"],["149","Parret foran hækken"],["152","De to foran hækken"],["069","Parret på vej ud af kirken"],["132","Tre kvinder på græsset"],["156","Gæst indenfor"]];
@@ -268,6 +267,9 @@ function lager(fn){try{return fn()}catch(e){return null}}
 var docs={};
 var gemt=lager(function(){return JSON.parse(localStorage.getItem(NOEGLE)||"{}")});
 if(gemt&&typeof gemt==="object")docs=gemt;
+/* Forsiden er valgt (2-12-2026). Et gammelt forsidevalg (A–D) fra før fjernes, så det hverken vises eller sendes videre. */
+function rensGammeltValg(){var o=docs.omslag;if(o&&typeof o==="object"&&o.hasOwnProperty("valg"))delete o.valg}
+rensGammeltValg();
 function std(id){if(!docs[id]||typeof docs[id]!=="object")docs[id]={};return docs[id]}
 function gemLokalt(){lager(function(){localStorage.setItem(NOEGLE,JSON.stringify(docs))})}
 
@@ -300,18 +302,11 @@ function valgKnap(doc,felt,val,tekst,klasse){return el("button",{type:"button","
 
 /* 2. Forside */
 (function(){
-  var gitter=el("div",{"class":"kortgitter"});
-  OMSLAG.forEach(function(o){
-    gitter.appendChild(el("button",{type:"button","class":"kort valg","data-doc":"omslag","data-felt":"valg","data-val":o[0],"aria-pressed":"false","data-til":"✓ Valgt","data-fra":"Tryk for at vælge"},[
-      img("img/mockup_"+o[0]+".jpg",1600,1200,"Forside "+o[0]+": "+o[1]),
-      el("span",{"class":"kort-tekst"},[el("b",{text:"Forside "+o[0]}),el("span",{"class":"kort-status",text:"Tryk for at vælge"})])
-    ]));
-  });
   trin("Forsiden",false,[
-    hoved("Vælg forsiden","Tryk på den forside, du bedst kan lide."),
-    gitter,
+    hoved("Forsiden","Sådan kommer bogen til at se ud udenpå."),
+    el("div",{"class":"bagside"},[img("img/mockup_E.jpg",1600,1200,"Bogens forside: parret ved den blå kirkedør")]),
     el("h2",{text:"Sådan ser bagsiden ud"}),
-    el("div",{"class":"bagside"},[img("img/mockup_bagside.jpg",1600,1200,"Bogens bagside med datoen")]),
+    el("div",{"class":"bagside"},[img("img/mockup_bagside.jpg",1600,1200,"Bogens hvide bagside med datoen")]),
     el("label",{"for":"omslag-note"},[
       el("span",{text:"Vil du hellere have et andet billede på forsiden?"}),
       el("span",{"class":"hjaelp",style:"font-weight:400",text:"Så skriv det her. Du må også lade feltet stå tomt."}),
@@ -459,7 +454,7 @@ function vis(){
 
 function samlet(){
   var L=["BRYLLUPSBOGEN – svar",""],o=docs.omslag||{},ok=[],ret=[],noter=[],mangler=[];
-  L.push("Forside: "+(o.valg||"ikke valgt")+(o.note?" – "+o.note:""));
+  L.push("Forside: "+(o.note||"ingen kommentar"));
   KAP.forEach(function(_,i){var n=i+1,d=docs["opslag-"+to(n)]||{},s="side "+(2*n-1)+"-"+(2*n);
     if(d.status==="ok"){ok.push(s);if(d.note)noter.push("- "+s+" (opslag "+n+"): "+d.note)}
     else if(d.status==="ret")ret.push("- "+s+" (opslag "+n+"): "+(d.note||"ingen kommentar"));
@@ -768,7 +763,7 @@ if(window.claude&&window.claude.use){
     db.collection("svar").onSnapshot(function(snap){
       if(!snap.metadata.fromCache&&!svaret){svaret=true;clearTimeout(ur);if(kanSkrive)dbKlar=true}
       snap.docs.forEach(function(d){if(ventende[d.id]||iGang[d.id])return;var k=d.data();if(k)docs[d.id]=JSON.parse(JSON.stringify(k))});
-      gemLokalt();vis();
+      rensGammeltValg();gemLokalt();vis();
     },function(){svaret=true;clearTimeout(ur);lokalTilstand()});
   },function(){svaret=true;clearTimeout(ur);lokalTilstand()});
 }else{svaret=true;clearTimeout(ur);lokalTilstand()}
