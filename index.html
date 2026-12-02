@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bryllupsbogen 8. august</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Én ting pr. skærm. Fast linje øverst (hvor langt man er + tyk bjælke), fast linje nederst (Tilbage / Videre).
+   Bogens egen ro: varm lys baggrund, Baskerville-overskrift, én accentfarve (kirkedørens blå), grøn = fin, gylden = ændres. */
+:root{
+  --bg:#faf7f2; --surface:#ffffff; --fg:#23211d; --muted:#57524a; --line:#e2dbd0; --line-strong:#a59c8e;
+  --accent:#2b5683; --accent-fg:#ffffff; --accent-bg:#e8eef5;
+  --ok:#24683f; --ok-fg:#ffffff; --ok-bg:#e3f1e8;
+  --ret:#8a5a05; --ret-fg:#ffffff; --ret-bg:#fbefd6;
+  --skygge:rgba(45,35,20,.20); --fold:rgba(0,0,0,.13);
+  --display:"Libre Baskerville",Baskerville,Georgia,serif;
+  --body:"Source Sans 3",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15140f; --surface:#1f1d18; --fg:#f1ede5; --muted:#bdb5a8; --line:#38342c; --line-strong:#6d665a;
+  --accent:#a3c4ea; --accent-fg:#0d1824; --accent-bg:#1d2b3b;
+  --ok:#8bd3a6; --ok-fg:#0d1a12; --ok-bg:#183223;
+  --ret:#ecbd6c; --ret-fg:#221704; --ret-bg:#3a2b12;
+  --skygge:rgba(0,0,0,.55); --fold:rgba(0,0,0,.22); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#15140f; --surface:#1f1d18; --fg:#f1ede5; --muted:#bdb5a8; --line:#38342c; --line-strong:#6d665a;
+  --accent:#a3c4ea; --accent-fg:#0d1824; --accent-bg:#1d2b3b;
+  --ok:#8bd3a6; --ok-fg:#0d1a12; --ok-bg:#183223;
+  --ret:#ecbd6c; --ret-fg:#221704; --ret-bg:#3a2b12;
+  --skygge:rgba(0,0,0,.55); --fold:rgba(0,0,0,.22); color-scheme:dark }
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:21px/1.55 var(--body);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+body.lup-aaben{overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.smal{max-width:760px}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;overflow-wrap:normal}
+h1{font-size:clamp(30px,5.4vw,42px);line-height:1.2}
+h1:focus{outline:none}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.25}
+p{margin:0}
+.under{color:var(--muted);font-size:21px}
+.hjaelp{color:var(--muted);font-size:20px}
+.blid{display:inline-block;justify-self:start;background:var(--accent-bg);color:var(--fg);border-radius:10px;padding:10px 16px;font-weight:600}
+
+/* ---------- top: hvor langt man er ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{padding-top:12px;padding-bottom:14px;display:grid;gap:10px}
+.hvor{font-weight:700;font-size:21px;line-height:1.3}
+.maaler{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.maaler i{display:block;height:100%;width:0;background:var(--accent);border-radius:7px;transition:width .35s ease}
+
+/* ---------- trin ---------- */
+main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+.trin .wrap{padding-top:26px;padding-bottom:28px;display:grid;gap:20px}
+.hoved{display:grid;gap:6px}
+
+/* ---------- knapper ---------- */
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.knap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:68px;padding:12px 20px;border-radius:12px;font-size:23px;font-weight:700;line-height:1.2;cursor:pointer;text-align:center;border:3px solid var(--line-strong);background:var(--surface);color:var(--fg)}
+.knap.primaer{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.knapper{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.knapper.to{grid-template-columns:1fr 1fr}.knapper.tre{grid-template-columns:1fr 1fr 1fr}}
+.ok-knap{border-color:var(--ok);color:var(--ok)}
+.ok-knap[aria-pressed="true"]{background:var(--ok);color:var(--ok-fg)}
+.ret-knap{border-color:var(--ret);color:var(--ret)}
+.ret-knap[aria-pressed="true"]{background:var(--ret);color:var(--ret-fg)}
+.svar-knap[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--ok-fg)}
+.flueben{display:none}
+[aria-pressed="true"] .flueben{display:inline}
+:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+
+/* ---------- felter ---------- */
+label{display:grid;gap:8px;font-weight:700}
+input[type=text],textarea{font:inherit;font-size:22px;font-weight:400;color:var(--fg);background:var(--surface);border:2px solid var(--line-strong);border-radius:10px;padding:12px 14px;width:100%;min-height:62px}
+textarea{min-height:150px;resize:vertical;line-height:1.45}
+input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+
+/* ---------- bogen ---------- */
+.billede{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.billede img{display:block;width:100%;height:auto}
+.opslag-gitter{display:grid;gap:22px}
+@media (min-width:900px){
+  .opslag-gitter{grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+  .opslag-gitter .svar{padding-top:8px}
+  .opslag-gitter textarea{min-height:120px}
+  .opslag-gitter .knapper.to{grid-template-columns:1fr}
+  .kun-smal{display:none}
+}
+.bog .spread{box-shadow:0 14px 34px var(--skygge);margin-inline:auto;width:min(100%,max(480px,calc((100vh - 330px) * 1.978)))}
+.bog .spread::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 45%,var(--fold) 49.6%,transparent 50%,var(--fold) 50.4%,transparent 55%)}
+.halve{display:grid;gap:22px}
+.halv{display:grid;gap:8px}
+.halv .billede{box-shadow:0 10px 26px var(--skygge)}
+.halv .billede::after{content:"";position:absolute;inset:0;pointer-events:none}
+.halv.v .billede::after{background:linear-gradient(90deg,transparent 88%,var(--fold))}
+.halv.h .billede::after{background:linear-gradient(270deg,transparent 88%,var(--fold))}
+.halv span{color:var(--muted);font-size:20px;text-align:center}
+@media (min-width:720px){.halve{display:none}}
+@media (max-width:719.98px){.bog:not(.hel) .spread{display:none}}
+.svar{display:grid;gap:14px}
+.spm{font-weight:700;font-size:22px}
+.ret-felt{display:grid;gap:14px;background:var(--ret-bg);border-radius:14px;padding:16px}
+.kvittering{font-weight:700;color:var(--ok);font-size:22px;min-height:1.5em}
+
+/* ---------- velkomst ---------- */
+.foto3d{display:block;width:100%;height:auto;border-radius:12px}
+@media (min-width:720px){.foto3d{width:auto;max-width:100%;max-height:max(320px,calc(100vh - 420px));margin:0 auto}}
+
+/* ---------- kort (forside og udeladte) ---------- */
+.kortgitter{display:grid;gap:22px;grid-template-columns:1fr}
+@media (min-width:720px){.kortgitter{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.kortgitter.mange{grid-template-columns:1fr 1fr 1fr}}
+.kort{display:grid;padding:0;border:4px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);text-align:left;cursor:pointer;width:100%}
+.kort img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
+.kort.foto img{object-fit:contain;aspect-ratio:3/2}
+.kort-tekst{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:14px 18px;font-size:22px}
+.kort-tekst b{font-family:var(--display);font-weight:400;font-size:24px}
+.kort-status{font-weight:700;color:var(--accent);padding:6px 14px;border-radius:999px;border:2px solid currentColor}
+.kort[aria-pressed="true"]{border-color:var(--ok);box-shadow:0 0 0 4px var(--ok)}
+.kort[aria-pressed="true"] .kort-status{background:var(--ok);border-color:var(--ok);color:var(--ok-fg)}
+.bagside img{display:block;width:100%;height:auto;border-radius:12px}
+
+/* ---------- navne ---------- */
+.navn-billede{box-shadow:0 10px 26px var(--skygge)}
+.navne{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.navne{grid-template-columns:1fr 1fr}}
+.navn{grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px}
+.navn span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:3px solid var(--accent);color:var(--accent);font-weight:700;font-size:23px;font-variant-numeric:tabular-nums}
+.gaest{display:grid;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px}
+.gaest .billede img{max-height:420px;object-fit:contain;background:var(--bg)}
+
+/* ---------- slut ---------- */
+.tak{display:grid;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:20px}
+.gemt-besked{font-size:23px;font-weight:700;color:var(--ok)}
+#samlet{min-height:220px;font-size:19px}
+
+/* ---------- bund: Tilbage / Videre ---------- */
+.bund{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:2px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.bund .wrap{display:flex;gap:12px;padding-top:12px}
+.bund .knap{white-space:nowrap;padding-left:10px;padding-right:10px}
+#tilbage{flex:0 1 42%}
+#videre{flex:1 1 60%}
+
+/* ---------- stort billede ---------- */
+#lup{position:fixed;inset:0;z-index:50;background:#111;color:#fff;display:flex;flex-direction:column}
+.lup-top{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
+.lup-top p{flex:1;font-size:19px;color:#ddd}
+#luk{flex:0 0 auto;min-height:64px;min-width:140px;padding:10px 26px;border-radius:12px;border:0;background:#fff;color:#111;font-size:23px;font-weight:700;cursor:pointer}
+#luk:focus-visible{outline-color:#9cc0e8}
+.lup-flade{flex:1 1 auto;min-height:0;overflow:auto;display:block;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}
+.lup-flade img{display:block;margin:0 auto;max-width:none;max-height:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <p class="hvor" id="hvor" aria-live="polite">Velkommen</p>
+  <div class="maaler" id="maaler" role="progressbar" aria-label="Hvor langt du er" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="maaler-i"></i></div>
+</div></div>
+
+<main id="trinliste"></main>
+
+<nav class="bund" aria-label="Tilbage og videre"><div class="wrap">
+  <button type="button" class="knap" id="tilbage">← Tilbage</button>
+  <button type="button" class="knap primaer" id="videre">Videre →</button>
+</div></nav>
+
+<div id="lup" role="dialog" aria-modal="true" aria-label="Billedet i stor størrelse" hidden>
+  <div class="lup-top"><p class="lup-hint">Stryg med fingeren for at se hele billedet.</p><button type="button" id="luk">Luk</button></div>
+  <div class="lup-flade" id="lup-flade"><img id="lupbillede" alt=""></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+try{document.documentElement.lang="da"}catch(e){}
+
+var KONFIG={
+  /* Fjernmodtager (bruges i GitHub-udgaven). null = slået fra; så sendes intet, og siden virker uden.
+     Udfyldes senere med en Google-formular i dette format:
+       google_form: {
+         url: "https://docs.google.com/forms/d/e/<FORMULAR-ID>/formResponse",
+         entry_enhed: "entry.<tal>",   // kort svar: tilfældigt id for enheden
+         entry_data: "entry.<tal>"     // langt svar: hele tilstanden som JSON
+       }
+     Ingen nøgler eller tokens her. */
+  google_form: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSdfWHwAvGc4Iy0vj-fSXcgHZXg7LCYpdubEPej8tX_zpVYYEQ/formResponse",
+    entry_enhed: "entry.1916264907",
+    entry_data: "entry.1944031790"
+  }
+};
+
+var KAP=["Titelside og ankomst","Ankomst","Bruden","Bruden og ind i kirken","Ind i kirken","Ind i kirken og vielsen","Vielsen","Vielsen","Vielsen","Vielsen: ringene","Vielsen","Vielsen: kysset","Ud af kirken","Ud af kirken","Ud af kirken","Ud af kirken og lykønskninger","Lykønskninger","Lykønskninger","Lykønskninger","Ved kirkedøren","Ved kirkedøren","Ved kirkedøren","Ved kirkedøren","Ved kirkedøren","Receptionen","Receptionen","Receptionen: gæsterne","Receptionen","Receptionen","Familien","Familien","Sidste side"];
+var HELE={5:1,7:1,23:1,30:1};
+var OMSLAG=[["A","Parret ser på hinanden foran kirkedøren"],["B","Parret griner ved den blå dør"],["C","Parret foran kirkeportalen"],["D","Parret foran udsigten"]];
+var UDE=[["027","Brudgommen venter i koret"],["040","Kirken set bagfra"],["074","Gæst tæt på kameraet"],["088","Et kram"],["104","Brudgommen blandt gæster"],["124","Ved det dækkede bord"],["140","Bruden set bagfra med gæster"],["151","Gæster ved bordet indenfor"]];
+var GRUPPER=[["164","Familiebilledet i haven",12],["169","Bruden og fem kvinder",6],["049","Ved alteret",6]];
+var GAESTER=[["127","Parret i terrassedøren"],["149","Parret foran hækken"],["152","De to foran hækken"],["069","Parret på vej ud af kirken"],["132","Tre kvinder på græsset"],["156","Gæst indenfor"]];
+var NAVNEVALG=[["ja","Ja"],["nej","Nej"],["ved-ikke","Ved ikke endnu"]];
+var NOEGLE="bryllupsbog-svar-v1", TRIN_NOEGLE="bryllupsbog-trin-v2", ENHED_NOEGLE="bryllupsbog-enhed";
+
+function to(n){return n<10?"0"+n:""+n}
+function el(tag,attrs,kids){var e=document.createElement(tag),k;for(k in attrs||{}){if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
+function lager(fn){try{return fn()}catch(e){return null}}
+
+/* ---------- tilstand ---------- */
+var docs={};
+var gemt=lager(function(){return JSON.parse(localStorage.getItem(NOEGLE)||"{}")});
+if(gemt&&typeof gemt==="object")docs=gemt;
+function std(id){if(!docs[id]||typeof docs[id]!=="object")docs[id]={};return docs[id]}
+function gemLokalt(){lager(function(){localStorage.setItem(NOEGLE,JSON.stringify(docs))})}
+
+/* ---------- byg trinnene ---------- */
+var TRIN=[],liste=document.getElementById("trinliste");
+function trin(hvor,smal,kids,ekstra){
+  var n=TRIN.length+1,h=kids[0].querySelector("h1")||kids[0];
+  h.id="h-"+n;h.setAttribute("tabindex","-1");
+  var s=el("section",{"class":"trin",id:"t"+n,"aria-labelledby":"h-"+n,hidden:""},[el("div",{"class":"wrap"+(smal?" smal":"")},kids)]);
+  liste.appendChild(s);
+  TRIN.push({n:n,hvor:hvor,el:s,type:(ekstra&&ekstra.type)||""});
+  return s;
+}
+function hoved(titel,under){return el("div",{"class":"hoved"},[el("h1",{text:titel}),under?el("p",{"class":"under",text:under}):null])}
+function img(src,b,h,alt){return el("img",{src:src,width:""+b,height:""+h,alt:alt,loading:"lazy",decoding:"async"})}
+function lupKnap(src,label,kids,klasse){return el("button",{type:"button","class":"billede"+(klasse?" "+klasse:""),"data-lup":src,"aria-label":label},kids)}
+function valgKnap(doc,felt,val,tekst,klasse){return el("button",{type:"button","class":"knap valg "+klasse,"data-doc":doc,"data-felt":felt,"data-val":val,"aria-pressed":"false"},[el("span",{"class":"flueben","aria-hidden":"true",text:"✓"}),el("span",{text:tekst})])}
+
+/* 1. Velkomst */
+(function(){
+  var s=trin("Velkommen",true,[
+    hoved("Bryllupsbogen"),
+    el("p",{text:"Her kan du se bogen side for side og sige, hvad du synes."}),
+    el("p",{text:"Du kan ikke gøre noget forkert. Du kan altid gå tilbage og ændre et svar."}),
+    img("img/mockup_aaben.jpg",1600,1200,"Bryllupsbogen slået op")
+  ],{type:"velkomst"});
+  s.querySelector("img").className="foto3d";
+})();
+
+/* 2. Forside */
+(function(){
+  var gitter=el("div",{"class":"kortgitter"});
+  OMSLAG.forEach(function(o){
+    gitter.appendChild(el("button",{type:"button","class":"kort valg","data-doc":"omslag","data-felt":"valg","data-val":o[0],"aria-pressed":"false","data-til":"✓ Valgt","data-fra":"Tryk for at vælge"},[
+      img("img/mockup_"+o[0]+".jpg",1600,1200,"Forside "+o[0]+": "+o[1]),
+      el("span",{"class":"kort-tekst"},[el("b",{text:"Forside "+o[0]}),el("span",{"class":"kort-status",text:"Tryk for at vælge"})])
+    ]));
+  });
+  trin("Forsiden",false,[
+    hoved("Vælg forsiden","Tryk på den forside, du bedst kan lide."),
+    gitter,
+    el("h2",{text:"Sådan ser bagsiden ud"}),
+    el("div",{"class":"bagside"},[img("img/mockup_bagside.jpg",1600,1200,"Bogens bagside med datoen")]),
+    el("label",{"for":"omslag-note"},[
+      el("span",{text:"Vil du hellere have et andet billede på forsiden?"}),
+      el("span",{"class":"hjaelp",style:"font-weight:400",text:"Så skriv det her. Du må også lade feltet stå tomt."}),
+      el("textarea",{id:"omslag-note","data-doc":"omslag","data-felt":"note"})])
+  ],{type:"forside"});
+})();
+
+/* 3–34. Én skærm pr. opslag */
+KAP.forEach(function(navn,i){
+  var n=i+1,id="opslag-"+to(n),v=2*n-1,hh=2*n,sider="Side "+v+" og "+hh,hel=!!HELE[n];
+  var bog=el("div",{"class":"bog"+(hel?" hel":"")},[
+    lupKnap("img/opslag_"+to(n)+".jpg","Se "+sider.toLowerCase()+" større",[img("img/opslag_"+to(n)+".jpg",1600,809,sider+": "+navn)],"spread")
+  ]);
+  if(!hel){
+    bog.appendChild(el("div",{"class":"halve"},[
+      el("div",{"class":"halv v"},[lupKnap("img/side_"+to(n)+"_v.jpg","Se side "+v+" større",[img("img/side_"+to(n)+"_v.jpg",1100,1112,"Side "+v)]),el("span",{text:"Side "+v})]),
+      el("div",{"class":"halv h"},[lupKnap("img/side_"+to(n)+"_h.jpg","Se side "+hh+" større",[img("img/side_"+to(n)+"_h.jpg",1100,1112,"Side "+hh)]),el("span",{text:"Side "+hh})])
+    ]));
+  }
+  var ret=el("div",{"class":"ret-felt","data-ret":id,hidden:""},[
+    el("label",{"for":id+"-note"},[el("span",{text:"Skriv, hvad der skal ændres:"}),el("textarea",{id:id+"-note","data-doc":id,"data-felt":"note"})]),
+    el("button",{type:"button","class":"knap primaer","data-videre":"1"},["Videre →"])
+  ]);
+  trin(sider+" · "+n+" af 32",false,[
+    hoved(sider,navn),
+    el("p",{"class":"hjaelp"},[hel?"Tryk på billedet for at se det større.":"Tryk på siderne for at se dem større.",
+      el("span",{"class":"kun-smal",text:hel?" Svar under billedet.":" Svar under siderne."})]),
+    el("div",{"class":"opslag-gitter"},[
+      bog,
+      el("div",{"class":"svar"},[
+        el("p",{"class":"spm",text:"Hvad synes du?"}),
+        el("div",{"class":"knapper to"},[valgKnap(id,"status","ok","Den er fin","ok-knap"),valgKnap(id,"status","ret","Noget skal ændres","ret-knap")]),
+        el("p",{"class":"kvittering","data-kvit":id,role:"status"}),
+        ret
+      ])
+    ])
+  ],{type:"opslag"});
+});
+
+/* 35. Udeladte billeder */
+(function(){
+  var gitter=el("div",{"class":"kortgitter mange"});
+  UDE.forEach(function(u,i){
+    gitter.appendChild(el("button",{type:"button","class":"kort foto valg slaa","data-doc":"udeladt","data-felt":u[0],"data-val":"med","aria-pressed":"false","data-til":"✓ Skal med","data-fra":"Tryk for at tage med"},[
+      img("img/foto_"+u[0]+".jpg",720,480,"Billede "+(i+1)+": "+u[1]),
+      el("span",{"class":"kort-tekst"},[el("b",{text:"Billede "+(i+1)}),el("span",{"class":"kort-status",text:"Tryk for at tage med"})])
+    ]));
+  });
+  trin("Billeder, der ikke er med",false,[
+    hoved("Disse otte billeder er ikke med","Tryk på dem, du gerne vil have med. Tryk igen for at fortryde."),
+    gitter
+  ],{type:"udeladt"});
+})();
+
+/* 36–38. Navne, ét gruppebillede pr. skærm */
+GRUPPER.forEach(function(g,gi){
+  var felter=el("div",{"class":"navne"});
+  for(var i=1;i<=g[2];i++){
+    felter.appendChild(el("label",{"class":"navn","for":"navn-"+g[0]+"-"+i},[el("span",{"aria-hidden":"true",text:""+i}),
+      el("input",{type:"text",id:"navn-"+g[0]+"-"+i,"data-doc":"navne-"+g[0],"data-felt":""+i,"aria-label":"Navn på nummer "+i,autocomplete:"off",autocapitalize:"words",enterkeyhint:"next"})]));
+  }
+  trin("Navne · "+(gi+1)+" af 3",false,[
+    hoved("Hvem er hvem?",g[1]),
+    el("p",{"class":"blid",text:"Du må gerne springe over."}),
+    el("p",{text:"Skriv navnet ved hvert nummer på billedet."}),
+    lupKnap("img/navn_"+g[0]+".jpg","Se billedet større",[img("img/navn_"+g[0]+".jpg",1600,1067,g[1]+", med et nummer ved hver person")],"navn-billede"),
+    el("p",{"class":"hjaelp",text:"Tryk på billedet for at se det større."}),
+    felter
+  ],{type:"navne"});
+});
+
+/* 39. Gæstebilleder */
+(function(){
+  var gitter=el("div",{"class":"kortgitter"});
+  GAESTER.forEach(function(g,i){
+    gitter.appendChild(el("div",{"class":"gaest"},[
+      lupKnap("img/foto_"+g[0]+".jpg","Se billede "+(i+1)+" større",[img("img/foto_"+g[0]+".jpg",720,480,g[1])]),
+      el("label",{"for":"gaest-"+g[0]},[el("span",{text:"Billede "+(i+1)+": hvem er det?"}),
+        el("input",{type:"text",id:"gaest-"+g[0],"data-doc":"gaester","data-felt":g[0],autocomplete:"off",autocapitalize:"words",enterkeyhint:"next"})])
+    ]));
+  });
+  trin("Navne på gæsterne",false,[
+    hoved("Hvem er på billederne?"),
+    el("p",{"class":"blid",text:"Du må gerne springe over."}),
+    el("p",{text:"Skriv navnene fra venstre mod højre."}),
+    gitter
+  ],{type:"gaester"});
+})();
+
+/* 40. To spørgsmål */
+(function(){
+  var knapper=el("div",{"class":"knapper tre"});
+  NAVNEVALG.forEach(function(v){knapper.appendChild(valgKnap("andet","navneIBog",v[0],v[1],"svar-knap"))});
+  trin("To spørgsmål",true,[
+    hoved("To små spørgsmål"),
+    el("h2",{text:"Skal der stå navne i bogen?"}),
+    knapper,
+    el("label",{"for":"kirke",style:"margin-top:14px"},[el("span",{"class":"h2-agtig",style:"font-family:var(--display);font-weight:400;font-size:clamp(24px,4vw,30px);line-height:1.25",text:"Hvad hedder kirken?"}),
+      el("input",{type:"text",id:"kirke","data-doc":"andet","data-felt":"kirke",autocomplete:"off",autocapitalize:"words",enterkeyhint:"done"})]),
+    el("p",{"class":"hjaelp",text:"Du må gerne lade det stå tomt."})
+  ],{type:"spoergsmaal"});
+})();
+
+/* 41. Slut */
+(function(){
+  trin("Til sidst",true,[
+    hoved("Er der andet, du vil have ændret?"),
+    el("label",{"for":"generelt"},[el("span",{"class":"hjaelp",style:"font-weight:400",text:"Skriv det her. Du må også lade feltet stå tomt."}),
+      el("textarea",{id:"generelt","data-doc":"andet","data-felt":"generelt"})]),
+    el("div",{"class":"tak"},[
+      el("h2",{text:"Tak, fordi du så bogen igennem."}),
+      el("p",{"class":"gemt-besked",id:"gemt-besked",hidden:"",text:"Dine svar er gemt. Du kan lukke siden."}),
+      el("div",{id:"send-del",style:"display:grid;gap:16px"},[
+        el("p",{id:"send-tekst",text:"Tryk på knappen, og send svarene til Frederik i en besked."}),
+        el("button",{type:"button","class":"knap primaer",id:"send"},["Send svar"]),
+        el("p",{"class":"kvittering",id:"send-status",role:"status"}),
+        el("label",{"for":"samlet"},[el("span",{"class":"hjaelp",style:"font-weight:400",text:"Her er dine svar:"}),el("textarea",{id:"samlet",readonly:""})])
+      ])
+    ])
+  ],{type:"slut"});
+})();
+
+var ANTAL=TRIN.length;
+
+/* ---------- vis tilstanden ---------- */
+function vis(){
+  document.querySelectorAll("[data-doc]").forEach(function(e){
+    var d=docs[e.getAttribute("data-doc")]||{},v=d[e.getAttribute("data-felt")];
+    if(e.tagName==="BUTTON"){
+      var paa=v===e.getAttribute("data-val");
+      e.setAttribute("aria-pressed",paa?"true":"false");
+      if(e.hasAttribute("data-til")){var st=e.querySelector(".kort-status");if(st)st.textContent=paa?e.getAttribute("data-til"):e.getAttribute("data-fra")}
+    }else if(document.activeElement!==e){var s=typeof v==="string"?v:"";if(e.value!==s)e.value=s}
+  });
+  document.querySelectorAll("[data-ret]").forEach(function(r){
+    var id=r.getAttribute("data-ret"),d=docs[id]||{};
+    r.hidden=d.status!=="ret";
+  });
+  var gemtUde=gemtEksternt();
+  document.getElementById("gemt-besked").hidden=!gemtUde;
+  document.getElementById("send-del").hidden=gemtUde;
+  document.getElementById("send").textContent=kanDele()?"Send svar":"Kopiér svar";
+  document.getElementById("samlet").value=samlet();
+}
+
+function samlet(){
+  var L=["BRYLLUPSBOGEN – svar",""],o=docs.omslag||{},ok=[],ret=[],noter=[],mangler=[];
+  L.push("Forside: "+(o.valg||"ikke valgt")+(o.note?" – "+o.note:""));
+  KAP.forEach(function(_,i){var n=i+1,d=docs["opslag-"+to(n)]||{},s="side "+(2*n-1)+"-"+(2*n);
+    if(d.status==="ok"){ok.push(s);if(d.note)noter.push("- "+s+" (opslag "+n+"): "+d.note)}
+    else if(d.status==="ret")ret.push("- "+s+" (opslag "+n+"): "+(d.note||"ingen kommentar"));
+    else{mangler.push(s);if(d.note)noter.push("- "+s+" (opslag "+n+"): "+d.note)}});
+  L.push("","Fine: "+(ok.length?ok.join(", "):"ingen"));
+  L.push("Skal ændres:"+(ret.length?"":" ingen"));L=L.concat(ret);
+  if(noter.length){L.push("Andre kommentarer:");L=L.concat(noter)}
+  L.push("Ikke besvaret: "+(mangler.length?mangler.join(", "):"ingen"));
+  var med=UDE.filter(function(u){return (docs.udeladt||{})[u[0]]==="med"}).map(function(u){return u[0]});
+  L.push("","Udeladte billeder der skal med: "+(med.length?med.join(", "):"ingen"));
+  GRUPPER.forEach(function(g){var d=docs["navne-"+g[0]]||{},r=[];for(var i=1;i<=g[2];i++)if(d[i])r.push(i+" = "+d[i]);
+    L.push("",g[1]+" ("+g[0]+"): "+(r.length?r.join(", "):"ingen navne"))});
+  var gg=GAESTER.filter(function(g){return (docs.gaester||{})[g[0]]}).map(function(g){return "- "+g[1]+" ("+g[0]+"): "+docs.gaester[g[0]]});
+  if(gg.length){L.push("","Gæster:");L=L.concat(gg)}
+  var a=docs.andet||{},nv=NAVNEVALG.filter(function(v){return v[0]===a.navneIBog})[0];
+  L.push("","Navne i bogen: "+(nv?nv[1]:"ikke besvaret"),"Kirke: "+(a.kirke||"ikke udfyldt"),"Andet: "+(a.generelt||"intet"));
+  return L.join("\n");
+}
+
+/* ---------- gemmelag (b): Claudes fælles lager, når siden kører som artifact med skriveadgang ---------- */
+var db=null,kanSkrive=true,dbKlar=false,canAfgjort=false,ventende={},iGang={},tid={},igen={};
+function lokalTilstand(){kanSkrive=false;dbKlar=false;vis()}
+function skriv(id){
+  if(!db||!kanSkrive)return;
+  if(iGang[id]){ventende[id]=true;return}
+  iGang[id]=true;ventende[id]=false;
+  var krop=JSON.parse(JSON.stringify(docs[id]||{}));
+  function faerdig(){iGang[id]=false;if(ventende[id])skriv(id)}
+  db.collection("svar").doc(id).set(krop).then(function(){igen[id]=0;faerdig()},function(e){
+    if(e&&e.code==="unavailable"&&!igen[id]){igen[id]=1;setTimeout(function(){iGang[id]=false;skriv(id)},1500+Math.random()*1500);return}
+    iGang[id]=false;ventende[id]=false;lokalTilstand();
+  });
+}
+
+/* ---------- gemmelag (c): fjernmodtager (Google-formular), kun når KONFIG.google_form er udfyldt ---------- */
+var FORM=(KONFIG.google_form&&KONFIG.google_form.url&&KONFIG.google_form.entry_enhed&&KONFIG.google_form.entry_data)?KONFIG.google_form:null;
+var formSidst=0,formTimer=null,formUsendt=false,formOk=false,enhed=null;
+function enhedsId(){
+  if(enhed)return enhed;
+  enhed=lager(function(){return localStorage.getItem(ENHED_NOEGLE)});
+  if(!enhed){
+    enhed=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2,12));
+    lager(function(){localStorage.setItem(ENHED_NOEGLE,enhed)});
+  }
+  return enhed;
+}
+function formKrop(){var f=new FormData();f.append(FORM.entry_enhed,enhedsId());f.append(FORM.entry_data,JSON.stringify({version:2,tid:new Date().toISOString(),trin:nu,svar:docs}));return f}
+function formPlanlaeg(){
+  if(!FORM)return;
+  formUsendt=true;
+  if(formTimer)return;
+  formTimer=setTimeout(formSend,Math.max(0,formSidst+4000-Date.now()));
+}
+function formSend(){
+  formTimer=null;
+  if(!FORM||!formUsendt)return;
+  formUsendt=false;formSidst=Date.now();
+  try{
+    fetch(FORM.url,{method:"POST",mode:"no-cors",body:formKrop()}).then(function(){if(!formOk){formOk=true;vis()}},function(){formUsendt=true;formOk=false;vis()});
+  }catch(e){formUsendt=true}
+}
+function formBeacon(){
+  if(!FORM||!formUsendt||!navigator.sendBeacon)return;
+  try{if(navigator.sendBeacon(FORM.url,formKrop())){formUsendt=false;clearTimeout(formTimer);formTimer=null}}catch(e){}
+}
+window.addEventListener("pagehide",formBeacon);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")formBeacon()});
+
+/* "Gemt" vises, når det fælles lager svarer og må skrives, eller når fjernmodtageren har taget imod mindst én afsendelse
+   (og ingen er fejlet siden). Ventende ændringer sendes inden 4 s og ved pagehide. */
+function gemtEksternt(){return (!!db&&kanSkrive&&dbKlar&&canAfgjort)||(!!FORM&&formOk)}
+
+/* ---------- ændringer: (a) browserens lager altid, så (b) og (c) ---------- */
+function aendret(id){
+  gemLokalt();vis();
+  clearTimeout(tid[id]);ventende[id]=true;tid[id]=setTimeout(function(){skriv(id)},900);
+  formPlanlaeg();
+}
+
+document.addEventListener("input",function(ev){var e=ev.target;if(!e.getAttribute||!e.getAttribute("data-doc")||e.tagName==="BUTTON")return;
+  var id=e.getAttribute("data-doc"),f=e.getAttribute("data-felt"),d=std(id);
+  if(d[f]===e.value)return;
+  d[f]=e.value;aendret(id)});
+
+var autoTimer=null;
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("button"):null;if(!b)return;
+  if(b.hasAttribute("data-lup")){aabn(b.getAttribute("data-lup"),b);return}
+  if(b.hasAttribute("data-videre")){gaaTil(nu+1);return}
+  if(!b.classList.contains("valg"))return;
+  var id=b.getAttribute("data-doc"),f=b.getAttribute("data-felt"),v=b.getAttribute("data-val"),d=std(id);
+  var ny=b.classList.contains("slaa")?(d[f]===v?"":v):v;
+  if(d[f]!==ny){d[f]=ny;aendret(id)}
+  if(id.indexOf("opslag-")===0){
+    var kvit=document.querySelector('[data-kvit="'+id+'"]');
+    if(v==="ok"){
+      if(kvit)kvit.textContent="Fint. Vi går videre …";
+      clearTimeout(autoTimer);
+      var fra=nu;
+      autoTimer=setTimeout(function(){if(nu===fra)gaaTil(fra+1)},reduceretBevaegelse()?350:800);
+    }else{
+      if(kvit)kvit.textContent="";
+      clearTimeout(autoTimer);
+      var ta=document.getElementById(id+"-note");
+      if(ta){ta.focus({preventScroll:true});ta.scrollIntoView({block:"center"})}
+    }
+  }
+});
+function reduceretBevaegelse(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
+
+/* ---------- Send svar ---------- */
+function kanDele(){return !!(navigator.share&&(!navigator.canShare||navigator.canShare({text:"x"})))}
+function kopier(){
+  var t=document.getElementById("samlet"),ud=document.getElementById("send-status");
+  function markeret(){t.focus();t.select();ud.textContent="Teksten er markeret. Kopiér den, og sæt den ind i beskeden."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){ud.textContent="Svarene er kopieret. Sæt dem ind i beskeden."},markeret)}else markeret();
+}
+document.getElementById("send").addEventListener("click",function(){
+  var tekst=samlet(),ud=document.getElementById("send-status");
+  if(kanDele()){
+    navigator.share({text:tekst}).then(function(){ud.textContent="Tak!"},function(e){if(!e||e.name!=="AbortError")kopier()});
+  }else kopier();
+});
+
+/* ---------- navigation ---------- */
+var nu=1;
+var hvorEl=document.getElementById("hvor"),maaler=document.getElementById("maaler"),maalerI=document.getElementById("maaler-i");
+var tilbageK=document.getElementById("tilbage"),videreK=document.getElementById("videre");
+function gaaTil(n,start){
+  n=Math.max(1,Math.min(ANTAL,n|0||1));
+  clearTimeout(autoTimer);
+  if(!lup.hidden)luk();
+  TRIN.forEach(function(t){t.el.hidden=t.n!==n});
+  nu=n;
+  var t=TRIN[n-1];
+  hvorEl.textContent=t.hvor;
+  var pct=Math.round(100*(n-1)/(ANTAL-1));
+  maalerI.style.width=pct+"%";maaler.setAttribute("aria-valuenow",""+pct);
+  tilbageK.hidden=n===1;
+  videreK.hidden=n===ANTAL;
+  videreK.textContent=n===1?"Begynd →":"Videre →";
+  document.querySelectorAll("[data-kvit]").forEach(function(k){k.textContent=""});
+  if(t.type==="slut"){if(FORM)formPlanlaeg();vis()}
+  lager(function(){localStorage.setItem(TRIN_NOEGLE,""+n)});
+  if(location.hash!=="#trin-"+n){try{if(start)history.replaceState(null,"","#trin-"+n);else location.hash="trin-"+n}catch(e){}}
+  window.scrollTo(0,0);
+  if(!start){var h=document.getElementById("h-"+n);if(h)h.focus({preventScroll:true})}
+  forudhent(n+1);
+}
+function forudhent(n){
+  var t=TRIN[n-1];if(!t)return;
+  t.el.querySelectorAll("img[loading=lazy]").forEach(function(im){
+    var boks=im.closest(".spread,.halve");
+    if(!boks||getComputedStyle(boks).display!=="none")im.setAttribute("loading","eager");
+  });
+}
+function hashTrin(){var m=/^#trin-(\d+)$/.exec(location.hash||"");return m?+m[1]:0}
+window.addEventListener("hashchange",function(){var n=hashTrin();if(n&&n!==nu)gaaTil(n)});
+tilbageK.addEventListener("click",function(){gaaTil(nu-1)});
+videreK.addEventListener("click",function(){gaaTil(nu+1)});
+
+document.addEventListener("keydown",function(ev){
+  if(!lup.hidden){if(ev.key==="Escape"){ev.preventDefault();luk()}return}
+  if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  var t=ev.target,tag=t&&t.tagName;
+  if(tag==="TEXTAREA")return;
+  if(tag==="INPUT"){
+    if(ev.key==="Enter"){
+      ev.preventDefault();
+      var felter=[].slice.call(TRIN[nu-1].el.querySelectorAll("input[type=text]")),i=felter.indexOf(t);
+      if(i>=0&&i<felter.length-1)felter[i+1].focus();else gaaTil(nu+1);
+    }
+    return;
+  }
+  if(ev.key==="ArrowRight"){ev.preventDefault();gaaTil(nu+1)}
+  else if(ev.key==="ArrowLeft"){ev.preventDefault();gaaTil(nu-1)}
+  else if(ev.key==="Enter"&&tag!=="BUTTON"){ev.preventDefault();gaaTil(nu+1)}
+});
+
+/* ---------- stort billede ---------- */
+var lup=document.getElementById("lup"),lupImg=document.getElementById("lupbillede"),lupFra=null;
+function aabn(src,fra){
+  lupFra=fra;
+  var lille=fra.querySelector("img");
+  lupImg.alt=lille?lille.alt:"";
+  lupImg.style.width=lupImg.style.height="0";
+  document.querySelector(".lup-hint").style.visibility="hidden";
+  lupImg.src=src;
+  if(lupImg.complete)setTimeout(lupLayout,0);
+  lup.hidden=false;document.body.classList.add("lup-aaben");
+  document.getElementById("lup-flade").scrollTo(0,0);
+  document.getElementById("luk").focus();
+}
+/* Telefon: billedet fylder skærmens højde (aldrig forstørret ud over sin egen størrelse), og man stryger til siden.
+   Bred skærm: hele billedet ses på én gang. */
+function lupLayout(){
+  var f=document.getElementById("lup-flade"),nw=lupImg.naturalWidth,nh=lupImg.naturalHeight;
+  if(lup.hidden||!nw||!nh)return;
+  var W=f.clientWidth,H=f.clientHeight,s=window.innerWidth<720?Math.min(1,H/nh):Math.min(1,W/nw,H/nh);
+  var w=Math.round(nw*s),h=Math.round(nh*s);
+  lupImg.style.width=w+"px";lupImg.style.height=h+"px";
+  lupImg.style.marginTop=Math.max(0,Math.round((H-h)/2))+"px";
+  document.querySelector(".lup-hint").style.visibility=w>W+2?"visible":"hidden";
+}
+lupImg.addEventListener("load",lupLayout);
+window.addEventListener("resize",lupLayout);
+function luk(){lup.hidden=true;document.body.classList.remove("lup-aaben");if(lupFra)lupFra.focus({preventScroll:true})}
+document.getElementById("luk").addEventListener("click",function(ev){ev.stopPropagation();luk()});
+lup.addEventListener("keydown",function(ev){if(ev.key==="Tab"){ev.preventDefault();document.getElementById("luk").focus()}});
+
+/* ---------- start ---------- */
+vis();
+var startTrin=hashTrin()||(+lager(function(){return localStorage.getItem(TRIN_NOEGLE)})||1);
+gaaTil(startTrin,true);
+
+/* ---------- forbind til det fælles lager (kun som artifact) ---------- */
+var svaret=false;
+var ur=setTimeout(function(){if(!svaret)lokalTilstand()},10000);
+if(window.claude&&window.claude.use){
+  Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){
+    db=r[0];var user=r[1];
+    if(!db){svaret=true;clearTimeout(ur);lokalTilstand();return}
+    if(user&&user.can){user.can("data.write").then(function(k){canAfgjort=true;if(k===false)lokalTilstand();else vis()},function(){canAfgjort=true;vis()})}else canAfgjort=true;
+    db.collection("svar").onSnapshot(function(snap){
+      if(!snap.metadata.fromCache&&!svaret){svaret=true;clearTimeout(ur);if(kanSkrive)dbKlar=true}
+      snap.docs.forEach(function(d){if(ventende[d.id]||iGang[d.id])return;var k=d.data();if(k)docs[d.id]=JSON.parse(JSON.stringify(k))});
+      gemLokalt();vis();
+    },function(){svaret=true;clearTimeout(ur);lokalTilstand()});
+  },function(){svaret=true;clearTimeout(ur);lokalTilstand()});
+}else{svaret=true;clearTimeout(ur);lokalTilstand()}
+})();
+</script>
+</body>
+</html>
