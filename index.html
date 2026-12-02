@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Bryllupsbogen 8. august</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -37,21 +39,22 @@
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:21px/1.55 var(--body);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
-body.lup-aaben{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:21px/1.55 var(--body);-webkit-text-size-adjust:100%;word-wrap:break-word;overflow-wrap:anywhere}
+/* Stort billede åbent: baggrunden låses med position:fixed (iOS < 16 ignorerer overflow:hidden på body); top sættes i JS */
+body.lup-aaben{overflow:hidden;position:fixed;left:0;right:0;width:100%}
 .wrap{max-width:1040px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
 .smal{max-width:760px}
 h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;overflow-wrap:normal}
-h1{font-size:clamp(30px,5.4vw,42px);line-height:1.2}
+h1{font-size:34px;font-size:clamp(30px,5.4vw,42px);line-height:1.2}
 h1:focus{outline:none}
-h2{font-size:clamp(24px,4vw,30px);line-height:1.25}
+h2{font-size:26px;font-size:clamp(24px,4vw,30px);line-height:1.25}
 p{margin:0}
 .under{color:var(--muted);font-size:21px}
 .hjaelp{color:var(--muted);font-size:20px}
 .blid{display:inline-block;justify-self:start;background:var(--accent-bg);color:var(--fg);border-radius:10px;padding:10px 16px;font-weight:600}
 
 /* ---------- top: hvor langt man er ---------- */
-.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .top .wrap{padding-top:12px;padding-bottom:14px;display:grid;gap:10px}
 .hvor{font-weight:700;font-size:21px;line-height:1.3}
 .maaler{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
@@ -63,8 +66,10 @@ main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 .hoved{display:grid;gap:6px}
 
 /* ---------- knapper ---------- */
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-.knap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:68px;padding:12px 20px;border-radius:12px;font-size:23px;font-weight:700;line-height:1.2;cursor:pointer;text-align:center;border:3px solid var(--line-strong);background:var(--surface);color:var(--fg)}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+label{touch-action:manipulation}
+/* Ingen flex-gap (kræver Safari 14.1): afstand med margen i stedet */
+.knap{display:flex;align-items:center;justify-content:center;width:100%;min-height:68px;padding:12px 20px;border-radius:12px;font-size:23px;font-weight:700;line-height:1.2;cursor:pointer;text-align:center;border:3px solid var(--line-strong);background:var(--surface);color:var(--fg)}
 .knap.primaer{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .knapper{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:720px){.knapper.to{grid-template-columns:1fr 1fr}.knapper.tre{grid-template-columns:1fr 1fr 1fr}}
@@ -73,7 +78,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .ret-knap{border-color:var(--ret);color:var(--ret)}
 .ret-knap[aria-pressed="true"]{background:var(--ret);color:var(--ret-fg)}
 .svar-knap[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--ok-fg)}
-.flueben{display:none}
+.flueben{display:none;margin-right:10px}
 [aria-pressed="true"] .flueben{display:inline}
 :focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 
@@ -94,12 +99,12 @@ input[type=text]:focus,textarea:focus{border-color:var(--accent)}
   .opslag-gitter .knapper.to{grid-template-columns:1fr}
   .kun-smal{display:none}
 }
-.bog .spread{box-shadow:0 14px 34px var(--skygge);margin-inline:auto;width:min(100%,max(480px,calc((100vh - 330px) * 1.978)))}
-.bog .spread::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 45%,var(--fold) 49.6%,transparent 50%,var(--fold) 50.4%,transparent 55%)}
+.bog .spread{box-shadow:0 14px 34px var(--skygge);margin-left:auto;margin-right:auto;width:min(100%,max(480px,calc((100vh - 330px) * 1.978)))}
+.bog .spread::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(90deg,transparent 45%,var(--fold) 49.6%,transparent 50%,var(--fold) 50.4%,transparent 55%)}
 .halve{display:grid;gap:22px}
 .halv{display:grid;gap:8px}
 .halv .billede{box-shadow:0 10px 26px var(--skygge)}
-.halv .billede::after{content:"";position:absolute;inset:0;pointer-events:none}
+.halv .billede::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
 .halv.v .billede::after{background:linear-gradient(90deg,transparent 88%,var(--fold))}
 .halv.h .billede::after{background:linear-gradient(270deg,transparent 88%,var(--fold))}
 .halv span{color:var(--muted);font-size:20px;text-align:center}
@@ -121,7 +126,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--accent)}
 .kort{display:grid;padding:0;border:4px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);text-align:left;cursor:pointer;width:100%}
 .kort img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
 .kort.foto img{object-fit:contain;aspect-ratio:3/2}
-.kort-tekst{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:14px 18px;font-size:22px}
+.kort-tekst{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 11px;font-size:22px}
+.kort-tekst>*{margin:4px 7px}
 .kort-tekst b{font-family:var(--display);font-weight:400;font-size:24px}
 .kort-status{font-weight:700;color:var(--accent);padding:6px 14px;border-radius:999px;border:2px solid currentColor}
 .kort[aria-pressed="true"]{border-color:var(--ok);box-shadow:0 0 0 4px var(--ok)}
@@ -144,24 +150,50 @@ input[type=text]:focus,textarea:focus{border-color:var(--accent)}
 
 /* ---------- bund: Tilbage / Videre ---------- */
 .bund{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:2px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-.bund .wrap{display:flex;gap:12px;padding-top:12px}
+.bund .wrap{display:flex;padding-top:12px}
 .bund .knap{white-space:nowrap;padding-left:10px;padding-right:10px}
-#tilbage{flex:0 1 42%}
+#tilbage{flex:0 1 42%;margin-right:12px}
 #videre{flex:1 1 60%}
+/* iPhone SE (320 px): begge knapper skal kunne være der uden at blive skåret */
+@media (max-width:359.98px){.bund .knap{font-size:20px;padding-left:6px;padding-right:6px}#tilbage{margin-right:10px}}
 
 /* ---------- stort billede ---------- */
-#lup{position:fixed;inset:0;z-index:50;background:#111;color:#fff;display:flex;flex-direction:column}
-.lup-top{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
-.lup-top p{flex:1;font-size:19px;color:#ddd}
+#lup{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#111;color:#fff;display:flex;flex-direction:column}
+.lup-top{display:flex;flex:0 0 auto;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
+.lup-top p{flex:1;font-size:19px;color:#ddd;margin-right:14px}
 #luk{flex:0 0 auto;min-height:64px;min-width:140px;padding:10px 26px;border-radius:12px;border:0;background:#fff;color:#111;font-size:23px;font-weight:700;cursor:pointer}
 #luk:focus-visible{outline-color:#9cc0e8}
 .lup-flade{flex:1 1 auto;min-height:0;overflow:auto;display:block;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}
 .lup-flade img{display:block;margin:0 auto;max-width:none;max-height:none}
 
+/* ---------- lav skærm (liggende telefon, lille bærbar med skalering) ---------- */
+@media (max-height:560px){
+  .top{position:static}
+  .top .wrap{padding-top:6px;padding-bottom:8px;gap:6px}
+  .maaler{height:10px}
+  .trin .wrap{padding-top:16px}
+  .bund .wrap{padding-top:6px}
+  .bund{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .bund .knap{min-height:52px;padding-top:6px;padding-bottom:6px}
+  main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+/* Berøringsskærm: mens der skrives i et felt, skjules bundlinjen, så den ikke dækker feltet over tastaturet */
+@media (pointer:coarse){body.skriver .bund{display:none}}
+
+/* ---------- høj kontrast (Windows) ---------- */
+@media (forced-colors:active){
+  [aria-pressed="true"]{outline:4px solid Highlight;outline-offset:3px}
+  .kort[aria-pressed="true"]{outline:6px solid Highlight;outline-offset:2px}
+  .maaler{forced-color-adjust:none;background:Canvas;border:1px solid CanvasText}
+  .maaler i{forced-color-adjust:none;background:Highlight}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<noscript><p style="margin:0;padding:24px 16px;font-size:24px;line-height:1.5;background:#faf7f2;color:#23211d">Siden kan ikke vises i denne browser. Åbn linket på din telefon, eller i Chrome eller Edge.</p></noscript>
+
 <div class="top"><div class="wrap">
   <p class="hvor" id="hvor" aria-live="polite">Velkommen</p>
   <div class="maaler" id="maaler" role="progressbar" aria-label="Hvor langt du er" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="maaler-i"></i></div>
@@ -183,6 +215,25 @@ input[type=text]:focus,textarea:focus{border-color:var(--accent)}
 (function(){
 "use strict";
 try{document.documentElement.lang="da"}catch(e){}
+
+/* Meget gammel browser (fx Internet Explorer): vis en rolig besked i stedet for en ødelagt side. */
+function kanKoere(){
+  try{
+    return !!(window.Promise&&window.fetch&&window.CSS&&CSS.supports&&CSS.supports("--a","0")&&
+      window.NodeList&&NodeList.prototype.forEach&&Element.prototype.closest&&window.JSON&&document.querySelector);
+  }catch(e){return false}
+}
+if(!kanKoere()){
+  try{
+    var gl=document.querySelectorAll(".top,main,.bund,#lup");
+    for(var gi=0;gi<gl.length;gi++)gl[gi].style.display="none";
+    var gb=document.createElement("p");
+    gb.style.cssText="margin:0;padding:24px 16px;font-size:24px;line-height:1.5;background:#faf7f2;color:#23211d;font-family:Georgia,serif";
+    gb.appendChild(document.createTextNode("Siden kan ikke vises i denne browser. Åbn linket på din telefon, eller i Chrome eller Edge."));
+    document.body.insertBefore(gb,document.body.firstChild);
+  }catch(e){}
+  return;
+}
 
 var KONFIG={
   /* Fjernmodtager (bruges i GitHub-udgaven). null = slået fra; så sendes intet, og siden virker uden.
@@ -231,7 +282,8 @@ function trin(hvor,smal,kids,ekstra){
   return s;
 }
 function hoved(titel,under){return el("div",{"class":"hoved"},[el("h1",{text:titel}),under?el("p",{"class":"under",text:under}):null])}
-function img(src,b,h,alt){return el("img",{src:src,width:""+b,height:""+h,alt:alt,loading:"lazy",decoding:"async"})}
+/* Billeder får kun data-src; src sættes først, når trinnet vises (se hentBilleder). loading="lazy" alene virker ikke i Safari < 15.4. */
+function img(src,b,h,alt){return el("img",{"data-src":src,width:""+b,height:""+h,alt:alt,decoding:"async"})}
 function lupKnap(src,label,kids,klasse){return el("button",{type:"button","class":"billede"+(klasse?" "+klasse:""),"data-lup":src,"aria-label":label},kids)}
 function valgKnap(doc,felt,val,tekst,klasse){return el("button",{type:"button","class":"knap valg "+klasse,"data-doc":doc,"data-felt":felt,"data-val":val,"aria-pressed":"false"},[el("span",{"class":"flueben","aria-hidden":"true",text:"✓"}),el("span",{text:tekst})])}
 
@@ -357,7 +409,7 @@ GRUPPER.forEach(function(g,gi){
     hoved("To små spørgsmål"),
     el("h2",{text:"Skal der stå navne i bogen?"}),
     knapper,
-    el("label",{"for":"kirke",style:"margin-top:14px"},[el("span",{"class":"h2-agtig",style:"font-family:var(--display);font-weight:400;font-size:clamp(24px,4vw,30px);line-height:1.25",text:"Hvad hedder kirken?"}),
+    el("label",{"for":"kirke",style:"margin-top:14px"},[el("span",{"class":"h2-agtig",style:"font-family:var(--display);font-weight:400;font-size:26px;font-size:clamp(24px,4vw,30px);line-height:1.25",text:"Hvad hedder kirken?"}),
       el("input",{type:"text",id:"kirke","data-doc":"andet","data-felt":"kirke",autocomplete:"off",autocapitalize:"words",enterkeyhint:"done"})]),
     el("p",{"class":"hjaelp",text:"Du må gerne lade det stå tomt."})
   ],{type:"spoergsmaal"});
@@ -455,6 +507,21 @@ function enhedsId(){
   return enhed;
 }
 function formKrop(){var f=new FormData();f.append(FORM.entry_enhed,enhedsId());f.append(FORM.entry_data,JSON.stringify({version:2,tid:new Date().toISOString(),trin:nu,svar:docs}));return f}
+/* «Sidst sendt»-mærke: længde + simpel hash af svarene, der senest kom igennem til formularen.
+   Så kan «Dine svar er gemt» vises rigtigt efter genindlæsning, og usendte svar sendes igen. */
+var SENDT_NOEGLE="bryllupsbog-sendt-v1";
+function maerke(){
+  var s=JSON.stringify(docs),h=5381;
+  for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;
+  return s.length+":"+h.toString(36);
+}
+var formForsoeg=0,formIgenTimer=null;
+/* Fejlet afsendelse: prøv selv igen efter 10 s, 30 s og derefter hvert minut (og straks ved "online"). */
+function formIgen(){
+  clearTimeout(formIgenTimer);
+  var vent=formForsoeg<=1?10000:(formForsoeg===2?30000:60000);
+  formIgenTimer=setTimeout(function(){formIgenTimer=null;formPlanlaeg()},vent);
+}
 function formPlanlaeg(){
   if(!FORM)return;
   formUsendt=true;
@@ -465,9 +532,15 @@ function formSend(){
   formTimer=null;
   if(!FORM||!formUsendt)return;
   formUsendt=false;formSidst=Date.now();
+  var m=maerke();
+  function fejl(){formUsendt=true;formOk=false;formForsoeg++;formIgen();vis()}
   try{
-    fetch(FORM.url,{method:"POST",mode:"no-cors",body:formKrop()}).then(function(){if(!formOk){formOk=true;vis()}},function(){formUsendt=true;formOk=false;vis()});
-  }catch(e){formUsendt=true}
+    fetch(FORM.url,{method:"POST",mode:"no-cors",body:formKrop()}).then(function(){
+      formForsoeg=0;clearTimeout(formIgenTimer);formIgenTimer=null;
+      lager(function(){localStorage.setItem(SENDT_NOEGLE,m)});
+      if(!formOk){formOk=true;vis()}
+    },fejl);
+  }catch(e){fejl()}
 }
 function formBeacon(){
   if(!FORM||!formUsendt||!navigator.sendBeacon)return;
@@ -475,6 +548,15 @@ function formBeacon(){
 }
 window.addEventListener("pagehide",formBeacon);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")formBeacon()});
+window.addEventListener("online",function(){if(FORM&&(formUsendt||formForsoeg)){clearTimeout(formIgenTimer);formIgenTimer=null;formPlanlaeg()}});
+/* Ved start: er de gemte svar allerede sendt, vises «gemt» med det samme; ellers sendes de igen. */
+function formStart(){
+  if(!FORM)return;
+  var harSvar=false,k;for(k in docs){if(docs.hasOwnProperty(k)){harSvar=true;break}}
+  if(!harSvar)return;
+  if(lager(function(){return localStorage.getItem(SENDT_NOEGLE)})===maerke())formOk=true;
+  else formPlanlaeg();
+}
 
 /* "Gemt" vises, når det fælles lager svarer og må skrives, eller når fjernmodtageren har taget imod mindst én afsendelse
    (og ingen er fejlet siden). Ventende ændringer sendes inden 4 s og ved pagehide. */
@@ -519,7 +601,9 @@ document.addEventListener("click",function(ev){
 function reduceretBevaegelse(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
 
 /* ---------- Send svar ---------- */
-function kanDele(){return !!(navigator.share&&(!navigator.canShare||navigator.canShare({text:"x"})))}
+/* Delearket kun på berøringsenheder; på en pc (mus) bruges «Kopiér svar». */
+function beroering(){return !!(window.matchMedia&&matchMedia("(pointer:coarse)").matches)}
+function kanDele(){return !!(navigator.share&&beroering()&&(!navigator.canShare||navigator.canShare({text:"x"})))}
 function kopier(){
   var t=document.getElementById("samlet"),ud=document.getElementById("send-status");
   function markeret(){t.focus();t.select();ud.textContent="Teksten er markeret. Kopiér den, og sæt den ind i beskeden."}
@@ -540,6 +624,7 @@ function gaaTil(n,start){
   n=Math.max(1,Math.min(ANTAL,n|0||1));
   clearTimeout(autoTimer);
   if(!lup.hidden)luk();
+  hentBilleder(n);
   TRIN.forEach(function(t){t.el.hidden=t.n!==n});
   nu=n;
   var t=TRIN[n-1];
@@ -550,20 +635,26 @@ function gaaTil(n,start){
   videreK.hidden=n===ANTAL;
   videreK.textContent=n===1?"Begynd →":"Videre →";
   document.querySelectorAll("[data-kvit]").forEach(function(k){k.textContent=""});
-  if(t.type==="slut"){if(FORM)formPlanlaeg();vis()}
+  if(t.type==="slut"){if(FORM&&lager(function(){return localStorage.getItem(SENDT_NOEGLE)})!==maerke())formPlanlaeg();vis()}
   lager(function(){localStorage.setItem(TRIN_NOEGLE,""+n)});
   if(location.hash!=="#trin-"+n){try{if(start)history.replaceState(null,"","#trin-"+n);else location.hash="trin-"+n}catch(e){}}
   window.scrollTo(0,0);
   if(!start){var h=document.getElementById("h-"+n);if(h)h.focus({preventScroll:true})}
-  forudhent(n+1);
+  hentBilleder(n+1);
 }
-function forudhent(n){
+/* Sæt src på trinnets billeder, men kun for den variant, der kan ses nu (hele opslaget ELLER de to halve sider). */
+function hentBilleder(n){
   var t=TRIN[n-1];if(!t)return;
-  t.el.querySelectorAll("img[loading=lazy]").forEach(function(im){
+  t.el.querySelectorAll("img[data-src]").forEach(function(im){
     var boks=im.closest(".spread,.halve");
-    if(!boks||getComputedStyle(boks).display!=="none")im.setAttribute("loading","eager");
+    if(boks&&getComputedStyle(boks).display==="none")return;
+    im.src=im.getAttribute("data-src");im.removeAttribute("data-src");
   });
 }
+var hentTimer=null;
+function hentEfterResize(){clearTimeout(hentTimer);hentTimer=setTimeout(function(){hentBilleder(nu);hentBilleder(nu+1)},150)}
+window.addEventListener("resize",hentEfterResize);
+window.addEventListener("orientationchange",hentEfterResize);
 function hashTrin(){var m=/^#trin-(\d+)$/.exec(location.hash||"");return m?+m[1]:0}
 window.addEventListener("hashchange",function(){var n=hashTrin();if(n&&n!==nu)gaaTil(n)});
 tilbageK.addEventListener("click",function(){gaaTil(nu-1)});
@@ -597,9 +688,24 @@ function aabn(src,fra){
   document.querySelector(".lup-hint").style.visibility="hidden";
   lupImg.src=src;
   if(lupImg.complete)setTimeout(lupLayout,0);
-  lup.hidden=false;document.body.classList.add("lup-aaben");
-  document.getElementById("lup-flade").scrollTo(0,0);
+  laasBaggrund();
+  lup.hidden=false;
+  var fl=document.getElementById("lup-flade");fl.scrollTop=0;fl.scrollLeft=0;
   document.getElementById("luk").focus();
+}
+/* Baggrunden låses med position:fixed + gemt rulleposition (iOS < 16 ignorerer overflow:hidden på body). */
+var lupRul=0;
+function laasBaggrund(){
+  if(document.body.classList.contains("lup-aaben"))return;
+  lupRul=window.pageYOffset||document.documentElement.scrollTop||0;
+  document.body.style.top=(-lupRul)+"px";
+  document.body.classList.add("lup-aaben");
+}
+function frigivBaggrund(){
+  if(!document.body.classList.contains("lup-aaben"))return;
+  document.body.classList.remove("lup-aaben");
+  document.body.style.top="";
+  window.scrollTo(0,lupRul);
 }
 /* Telefon: billedet fylder skærmens højde (aldrig forstørret ud over sin egen størrelse), og man stryger til siden.
    Bred skærm: hele billedet ses på én gang. */
@@ -614,11 +720,39 @@ function lupLayout(){
 }
 lupImg.addEventListener("load",lupLayout);
 window.addEventListener("resize",lupLayout);
-function luk(){lup.hidden=true;document.body.classList.remove("lup-aaben");if(lupFra)lupFra.focus({preventScroll:true})}
+function luk(){lup.hidden=true;frigivBaggrund();if(lupFra)lupFra.focus({preventScroll:true})}
 document.getElementById("luk").addEventListener("click",function(ev){ev.stopPropagation();luk()});
 lup.addEventListener("keydown",function(ev){if(ev.key==="Tab"){ev.preventDefault();document.getElementById("luk").focus()}});
 
+/* ---------- tekstfelter på berøringsskærm: feltet skal ses over tastaturet ---------- */
+function erFelt(e){return !!(e&&(e.tagName==="TEXTAREA"||(e.tagName==="INPUT"&&e.type==="text")))}
+function visFelt(e){
+  if(!erFelt(e)||document.activeElement!==e)return;
+  var vv=window.visualViewport,r=e.getBoundingClientRect();
+  var top=vv?vv.offsetTop:0,hoejde=vv?vv.height:window.innerHeight;
+  var maal=top+hoejde/2-Math.min(r.height,hoejde*0.6)/2;
+  var flyt=r.top-maal;
+  if(Math.abs(flyt)>8)window.scrollBy(0,flyt);
+}
+var feltTimer=null;
+document.addEventListener("focusin",function(ev){
+  if(!erFelt(ev.target)||!beroering())return;
+  document.body.classList.add("skriver");
+  clearTimeout(feltTimer);var e=ev.target;
+  feltTimer=setTimeout(function(){visFelt(e)},350);
+});
+document.addEventListener("focusout",function(ev){
+  if(!erFelt(ev.target))return;
+  setTimeout(function(){if(!erFelt(document.activeElement))document.body.classList.remove("skriver")},50);
+});
+if(window.visualViewport&&window.visualViewport.addEventListener){
+  window.visualViewport.addEventListener("resize",function(){
+    if(beroering()&&erFelt(document.activeElement)){clearTimeout(feltTimer);feltTimer=setTimeout(function(){visFelt(document.activeElement)},100)}
+  });
+}
+
 /* ---------- start ---------- */
+formStart();
 vis();
 var startTrin=hashTrin()||(+lager(function(){return localStorage.getItem(TRIN_NOEGLE)})||1);
 gaaTil(startTrin,true);
